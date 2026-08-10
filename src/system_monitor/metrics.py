@@ -39,7 +39,9 @@ def get_ram() -> tuple[float, float, float]:
 
 def normalize_disk_path(path: str) -> str:
     """Привести путь диска к виду вроде C:\\."""
-    cleaned = (path or "C:\\").strip().strip('"').strip("'")
+    cleaned = (path or "").strip().strip('"').strip("'")
+    if not cleaned:
+        return "C:\\"
     if len(cleaned) == 1 and cleaned.isalpha():
         cleaned = f"{cleaned}:\\"
     elif len(cleaned) == 2 and cleaned[1] == ":" and cleaned[0].isalpha():
