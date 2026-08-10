@@ -97,6 +97,14 @@ pytest
 ```
 
 Покрыто unit-тестами (без живого UI): нормализация диска, скорость сети, CLI-аргументы, фильтр системных процессов.
+
+## CI
+
+На каждый push/PR в `main` GitHub Actions запускает `pytest` на Python 3.10 / 3.12 / 3.13  
+(файл: `.github/workflows/ci.yml`).
+
+Статус смотри во вкладке **Actions** репозитория.
+
 ## Как устроен проект (для изучения)
 
 1. `cli.py` → `menu.py` — меню и настройки  
@@ -125,9 +133,17 @@ pytest
 
 ```text
 system-monitor/
+├── .github/
+│   └── workflows/
+│       └── ci.yml              # GitHub Actions: pytest
 ├── pyproject.toml
 ├── README.md
 ├── .gitignore
+├── tests/
+│   ├── test_metrics.py
+│   ├── test_network.py
+│   ├── test_cli.py
+│   └── test_processes.py
 └── src/
     └── system_monitor/
         ├── __init__.py
